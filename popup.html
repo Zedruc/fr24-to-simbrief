@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <style>
+        .wrapper {
+            width: 12rem;
+        }
+
+        .setting {
+            display: flex;
+            flex-direction: row;
+            gap: .25rem;
+            align-items: center;
+        }
+
+        .setting > input {
+            height: 1rem;
+            margin: 0;
+        }
+
+        .setting > p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h3>FR24 to SimBrief Settings</h3>
+        <div class="setting">
+            <input type="checkbox" id="useSameAircraftType">
+            <p>Use same aircraft type</p>
+        </div>
+        <div class="setting">
+            <input type="checkbox" id="useSameDepartureTime">
+            <p>Use same departure time</p>
+        </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>
