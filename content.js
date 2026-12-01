@@ -145,8 +145,18 @@ new MutationObserver(scheduleInject).observe(document, {
 browser.storage.onChanged.addListener((changes, area) => {
     if (area !== "sync") return;
     if (!("useSameAircraftType" in changes) && !("useSameDepartureTime" in changes)) return;
-    document.querySelectorAll("[data-simbrief]").forEach(el => el.remove());
-    scheduleInject();
+    document.querySelectorAll("[data-simbrief]").forEach(async (el) => {
+        if (!el) {
+            // element somehow disappeared during the brief moment
+            // between query selector and this loop
+            el.remove();
+            scheduleInject();
+            return;
+        }
+
+        // else just update the url, prevents the button from flickering
+        el.href = buildDispatchUrl(await getFlightOptions());
+    });
 });
 
 scheduleInject();
